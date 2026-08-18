@@ -12,4 +12,22 @@ def monitor_following_distance(distances: list[float], speeds: list[float]) -> t
             - minimum_distance: absolute closest distance to the lead car (return 0.0 if empty list)
             - tailgate_incidents: number of separate instances the car started tailgating
     """
-    pass
+
+def monitor_distance_check(distances,speeds):
+    minimum_distance=min(distances)
+    print("Minimum ditsance is",minimum_distance)
+    tailgatingseconds=0
+    tailgatingincidents=0
+    danger=False
+    if not distances:
+        return("Invalid")
+    for y,z in zip(distances,speeds):
+        safedistance=(z*0.5)
+        if y<safedistance:
+            tailgatingseconds=tailgatingseconds+1
+            if not danger:
+                tailgatingincidents=tailgatingincidents+1
+                danger=True
+        else:
+            danger=False
+    return(tailgatingseconds,minimum_distance,tailgatingincidents)
